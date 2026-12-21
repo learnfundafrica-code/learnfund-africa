@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Picha — HopeLots</title>
+    <meta name="description" content="Matukio ya Tumaini — picha na hadithi kutoka kwa matukio ya jamii ya HopeLots.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --primary: #1a3a6b; --primary-dark: #122a4d;
+            --secondary: #4a9c2e; --secondary-dark: #3a7d22;
+            --accent: #e6af2e; --dark: #0f1f1a; --light: #f7f9f6;
+            --gray: #6b7280; --gray-light: #e6eae2; --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+            --transition: all 0.3s ease; --transition-fast: 0.15s ease;
+            --nav-height: 72px; --header-height: 64px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        [data-theme="dark"] {
+            --dark: #f5f7f4; --light: #0b1410; --white: #142019;
+            --gray: #a3b1a5; --gray-light: #223029;
+        }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif; line-height: 1.65; color: var(--dark);
+            background-color: var(--light);
+            padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
+            transition: var(--transition); overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--light); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: var(--radius-full); }
+        .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 600px) { .container { max-width: 600px; } }
+        @media (min-width: 900px) { .container { max-width: 900px; } }
+        .app-header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--white); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-light);
+            padding: 0 16px; height: var(--header-height);
+            display: flex; align-items: center; justify-content: space-between;
+            transition: var(--transition);
+        }
+        .app-header .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
+        .app-header .logo img { height: 38px; width: auto; }
+        .app-header .logo-text h1 {
+            font-size: 1.15rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        .app-header .logo-text p { font-size: 0.65rem; color: var(--gray); font-weight: 500; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .header-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid var(--gray-light); background: var(--white); color: var(--dark);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: var(--transition-fast); font-size: 1rem;
+        }
+        .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .page-hero { padding: 24px 0 16px; text-align: center; }
+        .page-hero .page-eyebrow {
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            color: var(--secondary); text-transform: uppercase;
+            letter-spacing: 0.1em; margin-bottom: 8px;
+        }
+        .page-hero h1 {
+            font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .page-hero p { color: var(--gray); font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
+        .empty-state {
+            text-align: center; padding: 40px 20px;
+            background: var(--white); border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-light); box-shadow: var(--shadow);
+            margin: 16px 0;
+        }
+        .empty-state .emoji { font-size: 3.5rem; margin-bottom: 12px; }
+        .empty-state h2 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 800; }
+        .empty-state p { font-size: 0.85rem; color: var(--gray); margin-bottom: 18px; }
+        .empty-state .btn {
+            display: inline-block; padding: 11px 22px;
+            background: var(--primary); color: white;
+            border-radius: var(--radius-md); text-decoration: none;
+            font-weight: 600; font-size: 0.85rem; transition: var(--transition-fast);
+        }
+        .empty-state .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border-radius: var(--radius-lg);
+            padding: 28px 22px; text-align: center; margin: 20px 0;
+        }
+        .cta-section h2 { font-size: 1.2rem; margin-bottom: 6px; font-weight: 800; }
+        .cta-section p { font-size: 0.85rem; opacity: 0.92; margin-bottom: 16px; }
+        .cta-section .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .cta-section .btn {
+            padding: 10px 18px; border-radius: var(--radius-md);
+            font-weight: 600; font-size: 0.8rem; text-decoration: none;
+            transition: var(--transition-fast); display: inline-flex;
+            align-items: center; gap: 6px; border: none; cursor: pointer; font-family: inherit;
+        }
+        .cta-section .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .cta-section .btn-outline:hover { background: white; color: var(--primary); }
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+            background: var(--white); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--gray-light);
+            display: flex; justify-content: space-around; align-items: center;
+            height: calc(var(--nav-height) + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+        }
+        @media (min-width: 600px) {
+            .bottom-nav {
+                max-width: 480px; left: 50%; transform: translateX(-50%);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            }
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            background: none; border: none; color: var(--gray);
+            font-size: 0.6rem; font-weight: 500; cursor: pointer;
+            padding: 4px 10px; transition: var(--transition-fast);
+            position: relative; font-family: inherit; text-decoration: none; min-width: 56px;
+        }
+        .nav-item .nav-icon { font-size: 1.25rem; transition: var(--transition-fast); }
+        .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active .nav-icon { transform: translateY(-3px); }
+        .nav-item:active { transform: scale(0.92); }
+        @media (max-width: 380px) { .page-hero h1 { font-size: 1.3rem; } }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
+        <div class="logo-text"><h1>HopeLots</h1><p>Tumaini Kwa Vitendo.</p></div>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-hero">
+        <span class="page-eyebrow">Matukio ya Tumaini</span>
+        <h1>Hadithi Kutoka Uwanjani</h1>
+        <p>Picha na matukio kutoka kwa ziara za jamii, kampeni za chakula, huduma za matibabu na siku za kujitolea.</p>
+    </div>
+
+    <div class="empty-state">
+        <div class="emoji">📸</div>
+        <h2>Picha zinakuja hivi karibuni.</h2>
+        <p>Tunajiandaa kuandika matukio yetu ya kwanza ya jamii. Picha kutoka kwa ziara zijazo, kampeni na shughuli za huduma zitaonekana hapa.</p>
+        <a href="register.html" class="btn">
+            <i class="fas fa-hands-helping"></i> Jiunge na Tukio Lijalo
+        </a>
+    </div>
+
+    <div class="cta-section">
+        <h2>Kuwa sehemu ya tukio lijalo.</h2>
+        <p>Jiunge na tukio lijalo, jitolee kwa ziara, au saidia kituo moja kwa moja.</p>
+        <div class="btns">
+            <a href="register.html" class="btn btn-outline">
+                <i class="fas fa-hands-helping"></i> Jiunge
+            </a>
+            <a href="centers.html" class="btn btn-outline">
+                <i class="fas fa-building"></i> Vituo
+            </a>
+        </div>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Mwanzo</span>
+    </a>
+    <a href="centers.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-building"></i></span>
+        <span class="nav-label">Vituo</span>
+    </a>
+    <a href="map.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-map"></i></span>
+        <span class="nav-label">Ramani</span>
+    </a>
+    <a href="about.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-info-circle"></i></span>
+        <span class="nav-label">Kuhusu</span>
+    </a>
+    <a href="contact.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-headset"></i></span>
+        <span class="nav-label">Wasiliana</span>
+    </a>
+</nav>
+
+<script>
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        if (newTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            document.getElementById('themeIcon').className = 'fas fa-moon';
+        }
+        localStorage.setItem('hopelots-theme', newTheme);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = localStorage.getItem('hopelots-theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+    });
+</script>
+</body>
+</html>

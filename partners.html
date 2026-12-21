@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Washirika — HopeLots</title>
+    <meta name="description" content="Shirikiana na HopeLots — saidia vituo vya huduma vilivyothibitishwa.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --primary: #1a3a6b; --primary-dark: #122a4d;
+            --secondary: #4a9c2e; --secondary-dark: #3a7d22;
+            --accent: #e6af2e; --dark: #0f1f1a; --light: #f7f9f6;
+            --gray: #6b7280; --gray-light: #e6eae2; --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+            --transition: all 0.3s ease; --transition-fast: 0.15s ease;
+            --nav-height: 72px; --header-height: 64px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --whatsapp: #25D366;
+        }
+        [data-theme="dark"] {
+            --dark: #f5f7f4; --light: #0b1410; --white: #142019;
+            --gray: #a3b1a5; --gray-light: #223029;
+        }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body {
+            font-family: 'Inter', sans-serif; line-height: 1.65; color: var(--dark);
+            background-color: var(--light);
+            padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
+            transition: var(--transition); overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--light); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: var(--radius-full); }
+        .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 600px) { .container { max-width: 600px; } }
+        @media (min-width: 900px) { .container { max-width: 900px; } }
+        .app-header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--white); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-light);
+            padding: 0 16px; height: var(--header-height);
+            display: flex; align-items: center; justify-content: space-between;
+            transition: var(--transition);
+        }
+        .app-header .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
+        .app-header .logo img { height: 38px; width: auto; }
+        .app-header .logo-text h1 {
+            font-size: 1.15rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+        .app-header .logo-text p { font-size: 0.65rem; color: var(--gray); font-weight: 500; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .header-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 1px solid var(--gray-light); background: var(--white); color: var(--dark);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: var(--transition-fast); font-size: 1rem;
+        }
+        .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .page-hero { padding: 24px 0 16px; text-align: center; }
+        .page-hero .page-eyebrow {
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            color: var(--secondary); text-transform: uppercase;
+            letter-spacing: 0.1em; margin-bottom: 8px;
+        }
+        .page-hero h1 {
+            font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .page-hero p { color: var(--gray); font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
+        .partner-types {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 10px; margin: 16px 0;
+        }
+        .partner-type-card {
+            background: var(--white); border-radius: var(--radius-md);
+            padding: 16px 12px; text-align: center;
+            border: 1px solid var(--gray-light); box-shadow: var(--shadow);
+            transition: var(--transition-fast); border-top: 3px solid var(--secondary);
+        }
+        .partner-type-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .partner-type-card i { font-size: 1.5rem; color: var(--secondary); margin-bottom: 8px; display: inline-block; }
+        .partner-type-card h3 { font-size: 0.85rem; margin-bottom: 4px; font-weight: 700; }
+        .partner-type-card p { font-size: 0.72rem; color: var(--gray); line-height: 1.4; }
+        .form-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 24px 20px; border: 1px solid var(--gray-light);
+            box-shadow: var(--shadow-lg); margin: 16px 0;
+        }
+        .form-card h2 { font-size: 1.1rem; margin-bottom: 6px; font-weight: 800; }
+        .form-card > p { color: var(--gray); font-size: 0.85rem; margin-bottom: 20px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
+        .form-group label .req { color: #dc2626; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 11px 13px;
+            border: 1.5px solid var(--gray-light); border-radius: var(--radius-md);
+            font-family: inherit; font-size: 0.9rem;
+            background: var(--light); color: var(--dark);
+            transition: var(--transition-fast);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,58,107,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+        .btn-submit {
+            width: 100%; padding: 14px; background: var(--whatsapp); color: white;
+            border: none; border-radius: var(--radius-md);
+            font-family: inherit; font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; transition: var(--transition-fast);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 8px;
+        }
+        .btn-submit:hover { background: #1da851; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn-submit i { font-size: 1.1rem; }
+        .form-note { text-align: center; font-size: 0.72rem; color: var(--gray); margin-top: 12px; line-height: 1.5; }
+        .form-note i { color: var(--whatsapp); }
+        .success-message { display: none; text-align: center; padding: 30px 16px; }
+        .success-message.show { display: block; }
+        .success-message i.success-icon { font-size: 3.5rem; color: var(--whatsapp); margin-bottom: 14px; display: inline-block; }
+        .success-message h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .success-message p { color: var(--gray); max-width: 400px; margin: 0 auto 16px; font-size: 0.85rem; }
+        .success-message .btn {
+            display: inline-block; padding: 10px 20px;
+            background: var(--primary); color: white; border-radius: var(--radius-md);
+            text-decoration: none; font-weight: 600; font-size: 0.85rem;
+        }
+        .error-msg {
+            display: none; background: #fee2e2; color: #991b1b;
+            padding: 10px 14px; border-radius: var(--radius-sm);
+            font-size: 0.8rem; margin-bottom: 12px; border-left: 3px solid #dc2626;
+        }
+        .error-msg.show { display: block; }
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+            background: var(--white); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--gray-light);
+            display: flex; justify-content: space-around; align-items: center;
+            height: calc(var(--nav-height) + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+        }
+        @media (min-width: 600px) {
+            .bottom-nav {
+                max-width: 480px; left: 50%; transform: translateX(-50%);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            }
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            background: none; border: none; color: var(--gray);
+            font-size: 0.6rem; font-weight: 500; cursor: pointer;
+            padding: 4px 10px; transition: var(--transition-fast);
+            position: relative; font-family: inherit; text-decoration: none; min-width: 56px;
+        }
+        .nav-item .nav-icon { font-size: 1.25rem; transition: var(--transition-fast); }
+        .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active .nav-icon { transform: translateY(-3px); }
+        .nav-item:active { transform: scale(0.92); }
+        @media (max-width: 380px) {
+            .page-hero h1 { font-size: 1.3rem; }
+            .partner-types { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="logo">
+        <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
+        <div class="logo-text"><h1>HopeLots</h1><p>Tumaini Kwa Vitendo.</p></div>
+    </a>
+    <div class="header-actions">
+        <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-hero">
+        <span class="page-eyebrow">Washirika</span>
+        <h1>Shirikiana Nasi</h1>
+        <p>Tunakaribisha mashirika, biashara, na watu binafsi wanaoshiriki maono yetu.</p>
+    </div>
+
+    <div class="partner-types">
+        <div class="partner-type-card">
+            <i class="fas fa-hand-holding-usd"></i>
+            <h3>Ufadhili</h3>
+            <p>Saidia vituo kwa ufadhili wa moja kwa moja.</p>
+        </div>
+        <div class="partner-type-card">
+            <i class="fas fa-box-open"></i>
+            <h3>Vifaa</h3>
+            <p>Toa chakula, matibabu, vitabu, n.k.</p>
+        </div>
+        <div class="partner-type-card">
+            <i class="fas fa-user-md"></i>
+            <h3>Utaalamu</h3>
+            <p>Toa ujuzi wa matibabu, elimu, ufundi.</p>
+        </div>
+        <div class="partner-type-card">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Media</h3>
+            <p>Saidia kusimulia hadithi muhimu.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="success-message" id="successMsg">
+            <i class="fab fa-whatsapp success-icon"></i>
+            <h3>WhatsApp inafunguka...</h3>
+            <p>Ujumbe wako uko tayari. Bonyeza <strong>Tuma</strong> kwenye WhatsApp ili kuwasilisha.</p>
+            <a href="index.html" class="btn">← Rudi Mwanzo</a>
+        </div>
+        <div id="formBody">
+            <h2>Anzisha mazungumzo</h2>
+            <p>Jaza fomu. Ujumbe wako unaenda moja kwa moja kwenye WhatsApp yetu.</p>
+            <div class="error-msg" id="errorMsg"></div>
+            <form id="partnerForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Shirika / Jina <span class="req">*</span></label>
+                        <input type="text" id="partnerName" required placeholder="ABC Foundation">
+                    </div>
+                    <div class="form-group">
+                        <label>Mawasiliano <span class="req">*</span></label>
+                        <input type="text" id="partnerContact" required placeholder="email au +255...">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Aina ya Ushirikiano <span class="req">*</span></label>
+                    <select id="partnerType" required>
+                        <option value="">Chagua...</option>
+                        <option value="Ufadhili">Ufadhili</option>
+                        <option value="Vifaa">Vifaa</option>
+                        <option value="Utaalamu">Utaalamu</option>
+                        <option value="Media">Media</option>
+                        <option value="Nyingine">Nyingine</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nia yako <span class="req">*</span></label>
+                    <textarea id="partnerMessage" required placeholder="Ungependa kushirikiana vipi?"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> Tuma kupitia WhatsApp
+                </button>
+                <p class="form-note">
+                    <i class="fab fa-whatsapp"></i> Ujumbe unaenda moja kwa moja kwenye WhatsApp yetu.
+                </p>
+            </form>
+        </div>
+    </div>
+</main>
+
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-home"></i></span>
+        <span class="nav-label">Mwanzo</span>
+    </a>
+    <a href="centers.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-building"></i></span>
+        <span class="nav-label">Vituo</span>
+    </a>
+    <a href="map.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-map"></i></span>
+        <span class="nav-label">Ramani</span>
+    </a>
+    <a href="about.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-info-circle"></i></span>
+        <span class="nav-label">Kuhusu</span>
+    </a>
+    <a href="contact.html" class="nav-item">
+        <span class="nav-icon"><i class="fas fa-headset"></i></span>
+        <span class="nav-label">Wasiliana</span>
+    </a>
+</nav>
+
+<script>
+    const WHATSAPP_NUMBER = "255610222824";
+
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        if (newTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            document.getElementById('themeIcon').className = 'fas fa-moon';
+        }
+        localStorage.setItem('hopelots-theme', newTheme);
+    }
+
+    document.getElementById('partnerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const errorMsg = document.getElementById('errorMsg');
+        errorMsg.classList.remove('show');
+        const name = document.getElementById('partnerName').value.trim();
+        const contact = document.getElementById('partnerContact').value.trim();
+        const type = document.getElementById('partnerType').value;
+        const msg = document.getElementById('partnerMessage').value.trim();
+        if (!name || !contact || !type || !msg) {
+            errorMsg.textContent = 'Tafadhali jaza sehemu zote zinazohitajika.';
+            errorMsg.classList.add('show');
+            return;
+        }
+        const message = `*HopeLots — Ombi la Ushirikiano*\n\n*Shirika/Jina:* ${name}\n*Mawasiliano:* ${contact}\n*Aina ya Ushirikiano:* ${type}\n*Ujumbe:* ${msg}`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        document.getElementById('formBody').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = localStorage.getItem('hopelots-theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+        }
+    });
+</script>
+</body>
+</html>
